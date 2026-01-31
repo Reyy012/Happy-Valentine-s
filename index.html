@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Special for You ❤️</title>
+    <style>
+        :root {
+            --primary-color: #ff4d6d;
+            --bg-color: #fff0f3;
+        }
+
+        body {
+            background-color: var(--bg-color);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            height: 100vh;
+            margin: 0;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            overflow: hidden;
+        }
+
+        h1 {
+            color: var(--primary-color);
+            margin-bottom: 50px;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.1);
+        }
+
+        /* Container Utama */
+        .container {
+            position: relative;
+            width: 200px;
+            height: 250px;
+            perspective: 1000px;
+        }
+
+        /* Gallery Carousel */
+        .gallery {
+            width: 100%;
+            height: 100%;
+            position: absolute;
+            transform-style: preserve-3d;
+            animation: rotate 20s linear infinite;
+        }
+
+        .gallery:hover {
+            animation-play-state: paused;
+        }
+
+        @keyframes rotate {
+            from { transform: rotateY(0deg); }
+            to { transform: rotateY(360deg); }
+        }
+
+        /* Foto-foto */
+        .gallery span {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            transform-origin: center;
+            transform-style: preserve-3d;
+            /* Rumus rotasi: 360 / 6 foto = 60deg */
+            transform: rotateY(calc(var(--i) * 60deg)) translateZ(300px);
+            -webkit-box-reflect: below 5px linear-gradient(transparent, transparent, rgba(0,0,0,0.2));
+        }
+
+        .gallery span img {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            border-radius: 15px;
+            border: 4px solid white;
+            box-shadow: 0 10px 20px rgba(0,0,0,0.1);
+        }
+
+        .message {
+            margin-top: 150px;
+            text-align: center;
+            color: #555;
+            max-width: 400px;
+            line-height: 1.6;
+        }
+    </style>
+</head>
+<body>
+
+    <h1>💫Happy Valentine's Day Lovely💫</h1>
+
+    <div class="container">
+        <div class="gallery">
+            <span style="--i:1;"><img src="foto1.jpeg" alt="Foto 1"></span>
+            <span style="--i:2;"><img src="foto2.jpeg" alt="Foto 2"></span>
+            <span style="--i:3;"><img src="foto3.jpeg" alt="Foto 3"></span>
+            <span style="--i:4;"><img src="foto4.jpeg" alt="Foto 4"></span>
+            <span style="--i:5;"><img src="foto5.jpeg" alt="Foto 5"></span>
+            <span style="--i:6;"><img src="foto6.jpeg" alt="Foto 6"></span>
+        </div>
+    </div>
+
+    <div class="message" <p>Sorry, I didn't tell you and took your photo without permission.</p>
+    </div>
+
+</body>
+</html>
